@@ -2,11 +2,12 @@
 // L train, and the cat asleep on a rooftop beside a water tank.
 import { Buf, bayer, noise2, rng } from './lib.mjs';
 import { layer, still, flip } from './svg.mjs';
-import { MOOD, pine } from './banner.mjs';
+import { SKY } from './sky.mjs';
 export const FW = 423, FH = 76;
 const NAP = ['..............oo....oo....', '.............oOoooooOoo...', '.....oooooooooooooooooo...', '...oooOoooOoooooOooooOoo..', '..oooOoooOoooooookkokkoo..', '.ooooOoooOoooOooooopooool.', '.ooooooooooooooOoowwwwoo..', 'Oooooooooooooooooooooooo..', 'OOOooooooooooooollooollo..', '.OOOOOOOOOOOOOOOOOOOOOO...'];
-export function footer(m) {
-  const dusk = m === 'dusk', P = MOOD[m], sky = P.sky.slice(dusk ? 3 : 2), b = new Buf(FW, FH), r = rng(21), n = noise2(55);
+// Buildings, track and train. The banner looks out on the same view.
+export function skyline(m) {
+  const dusk = m === 'night', sky = SKY[m].slice(dusk ? 3 : 2), b = new Buf(FW, FH), r = rng(21), n = noise2(55);
   b.fill((x, y) => { const t = (y / 50) * (sky.length - 1) + n(x * 0.012, y * 0.06) * 0.6 + (bayer(x, y) - 0.5) * 0.45; return sky[Math.max(0, Math.min(sky.length - 1, Math.floor(t + 0.5)))]; });
   const C = dusk ? { far: '#5d4a6c', far2: '#6c5575', a: '#232a4c', al: '#39406a', b: '#1a2040', bl: '#2c335a', win: ['#ffd98a', '#ffb765', '#fff0c4'], off: '#2c3358', p: 0.5 } : { far: '#a9b6cc', far2: '#bcc6d6', a: '#6b7fa6', al: '#93a6c6', b: '#5a6d94', bl: '#8093b8', win: ['#dfe9f2', '#fff4dc', '#c9d8e8'], off: '#5a6d94', p: 0.62 };
   for (let x = 0; x < FW;) { const w = 6 + Math.floor(r() * 12), h = 12 + Math.floor(r() * 20) + 10 * Math.exp(-(((x - 230) / 90) ** 2)); b.rect(x, 62 - h, w, h, r() < 0.5 ? C.far : C.far2); x += w; }
@@ -31,6 +32,10 @@ export function footer(m) {
   const car = 46, tr = new Buf(car * 4 + 2, 14), M = dusk ? ['#8e97b4', '#c3cbe0', '#5e6786', '#ffe39a'] : ['#c9d2da', '#f4f7f9', '#93a0ae', '#4d6480'];
   for (let k = 0; k < 4; k++) { const x = k * car; tr.rect(x + 1, 1, car - 3, 10, M[0]).rect(x + 1, 0, car - 3, 1, M[1]).rect(x + 1, 1, car - 3, 1, M[1]).rect(x + 1, 9, car - 3, 1, '#c8323c').rect(x + 1, 10, car - 3, 1, M[2]).rect(x + car - 2, 6, 2, 3, '#2a2f44'); for (let i = 0; i < 7; i++) { const d = i === 1 || i === 5; tr.rect(x + 4 + i * 6, d ? 2 : 3, 4, d ? 7 : 4, d ? M[2] : M[3]); if (d) tr.rect(x + 5 + i * 6, 3, 2, 3, M[3]); } for (const i of [6, 11, 32, 37]) tr.rect(x + i, 11, 3, 2, '#1a1d2c'); }
   tr.rect(car * 4 - 3, 3, 2, 3, '#fff6d8');
+  return { b, tr, sky, n, C };
+}
+export function footer(m) {
+  const dusk = m === 'night', { b, tr, sky, n, C } = skyline(m);
   // foreground rooftop with a water tank and the cat
   const f = new Buf(FW, FH), R = dusk ? ['#0b0f20', '#1a1f3a', '#343b62', '#4a3140', '#6b4650'] : ['#4a3038', '#8a4a44', '#c98468', '#7a5540', '#a87a58'], rx = 322, ry = 56;
   f.rect(rx, ry, 101, 20, R[1]).rect(rx - 2, ry - 2, 103, 3, R[2]).rect(rx - 2, ry + 1, 103, 1, R[0]); for (let y = ry + 3; y < FH; y += 3) { f.rect(rx, y, 101, 1, R[0]); for (let x = rx + ((y / 3) % 2 | 0) * 4; x < FW; x += 8) f.rect(x, y + 1, 1, 2, R[0]); }

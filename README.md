@@ -1,4 +1,4 @@
-<a href="https://macrisconstantine.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Constantine Macris. Pixel-art mountains with a person and an orange cat sitting by a campfire."></picture></a>
+<a href="https://macrisconstantine.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Constantine Macris. A pixel-art room with the Chicago skyline out the window: someone codes at a desk while characters from their games run loose, with tiny taxis circling a road rug, a hero smashing pots on the bookshelf and a ship orbiting a planet lamp. An orange cat watches the taxis."></picture></a>
 
 I'm a software engineer in Chicago who also makes games. I build production web applications at Gecko Software, and I'm working through a master's in computer science at Georgia Tech, focused on machine learning.
 

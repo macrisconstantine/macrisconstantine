@@ -8,12 +8,12 @@ const ramp = (R, t, x, y, k = 1) => R[Math.max(0, Math.min(R.length - 1, Math.fl
 const glow = (x, y, cx, cy, r, sy = 1) => Math.max(0, 1 - Math.hypot(x - cx, (y - cy) * sy) / r);
 
 // ---------------------------------------------------------------- Pottimea
-const HERO = { y: '#ffd84f', Y: '#d79a2b', s: '#f7cda2', S: '#cf9a6c', e: '#2a1830', w: '#dfe8f2', W: '#9fb2cc', b: '#4a6fb8', n: '#7a4a2c', k: '#3a2430', c: '#cfe6f5', g: '#fff7d8' };
-const hero = ['....y..yy.....', '..yyyyyyyyy...', '.yyyyyyyyyyy..', '.yYyyyyyyYyy..', 'yyYyyyyyssYy..', '.YYyyssessy...', '..YYsssess....', '...Ysssss.....', '...wwwwww.....', '..swwwwwwss...', '..swWwwwwss...', '...nnnnnn.....', '...bbbbbb.....', '...bb..bb.....', '...kk..kk.....'];
-const POT = ['...NNNNN...', '..NnllnnN..', '...NnnnN...', '..NnlnnnN..', '.NnlnnnnnN.', 'NnllnnnnnmN', 'NytytytytyN', 'NnlnnnnnnmN', '.NnnnnnnmN.', '.NNnnnnmNN.', '..NNNNNNN..'];
-const POTP = { N: '#4a2018', n: '#c4703f', l: '#eaa468', m: '#94482c', y: '#f2c86a', t: '#7e3626' };
-const GEM = ['..dd..', '.dlld.', 'dlgggd', 'dlgggd', 'dlgggd', 'dggGGd', '.dGGd.', '..dd..'], GEMP = { d: '#0f3b2a', l: '#c8ffd8', g: '#46d68a', G: '#238a5c' };
-const HEART = ['.kk.kk.', 'krrkrrk', 'krwrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'], HEARTP = { k: '#2a0c16', r: '#e8344e', w: '#ffc4c4' };
+export const HERO = { y: '#ffd84f', Y: '#d79a2b', s: '#f7cda2', S: '#cf9a6c', e: '#2a1830', w: '#dfe8f2', W: '#9fb2cc', b: '#4a6fb8', n: '#7a4a2c', k: '#3a2430', c: '#cfe6f5', g: '#fff7d8' };
+export const hero = ['....y..yy.....', '..yyyyyyyyy...', '.yyyyyyyyyyy..', '.yYyyyyyyYyy..', 'yyYyyyyyssYy..', '.YYyyssessy...', '..YYsssess....', '...Ysssss.....', '...wwwwww.....', '..swwwwwwss...', '..swWwwwwss...', '...nnnnnn.....', '...bbbbbb.....', '...bb..bb.....', '...kk..kk.....'];
+export const POT = ['...NNNNN...', '..NnllnnN..', '...NnnnN...', '..NnlnnnN..', '.NnlnnnnnN.', 'NnllnnnnnmN', 'NytytytytyN', 'NnlnnnnnnmN', '.NnnnnnnmN.', '.NNnnnnmNN.', '..NNNNNNN..'];
+export const POTP = { N: '#4a2018', n: '#c4703f', l: '#eaa468', m: '#94482c', y: '#f2c86a', t: '#7e3626' };
+export const GEM = ['..dd..', '.dlld.', 'dlgggd', 'dlgggd', 'dlgggd', 'dggGGd', '.dGGd.', '..dd..'], GEMP = { d: '#0f3b2a', l: '#c8ffd8', g: '#46d68a', G: '#238a5c' };
+export const HEART = ['.kk.kk.', 'krrkrrk', 'krwrrrk', 'krrrrrk', '.krrrk.', '..krk..', '...k...'], HEARTP = { k: '#2a0c16', r: '#e8344e', w: '#ffc4c4' };
 const LANTERN = ['..kkk..', '.kNNNk.', 'kNyyyNk', 'kNyWyNk', 'kNyyyNk', '.kNNNk.', '..kkk..'];
 function dungeon(b, R, wallR, lights, { door = null, wall = 27, trim = '#8a4634' } = {}) {
   const n = noise2(4);

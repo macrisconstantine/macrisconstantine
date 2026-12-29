@@ -78,6 +78,17 @@ export function png(buf, s = 1, bg = null) {
   const ih = Buffer.alloc(13); ih.writeUInt32BE(W, 0); ih.writeUInt32BE(H, 4); ih[8] = 8; ih[9] = 6;
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', zlib.deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
+// Median cut, for layers whose lighting produces more colours than a palette holds.
+export function quantize(buf, max = 255) {
+  const count = new Map(); for (const c of buf.d) if (c) count.set(c, (count.get(c) || 0) + 1); if (count.size <= max) return buf;
+  let boxes = [[...count].map(([c, n]) => [...hex(c), n, c])]; const span = (b) => { let best = [0, 0]; for (let k = 0; k < 3; k++) { let lo = 255, hi = 0; for (const p of b) { if (p[k] < lo) lo = p[k]; if (p[k] > hi) hi = p[k]; } if (hi - lo > best[0]) best = [hi - lo, k]; } return best; };
+  while (boxes.length < max) { let bi = -1, bs = 0, bk = 0; boxes.forEach((b, i) => { if (b.length < 2) return; const [s, k] = span(b), w = s * Math.log2(2 + b.reduce((n, p) => n + p[3], 0)); if (w > bs) { bs = w; bi = i; bk = k; } }); if (bi < 0) break; const b = boxes[bi].sort((p, q) => p[bk] - q[bk]), tot = b.reduce((n, p) => n + p[3], 0); let acc = 0, cut = 1; for (let i = 0; i < b.length - 1; i++) { acc += b[i][3]; cut = i + 1; if (acc >= tot / 2) break; } boxes.splice(bi, 1, b.slice(0, cut), b.slice(cut)); }
+  // then a few rounds of k-means, so no colour is averaged with a distant one
+  const all = boxes.flat(), mean = (b) => { const n = b.reduce((s, p) => s + p[3], 0); return [0, 1, 2].map((k) => b.reduce((s, p) => s + p[k] * p[3], 0) / n); }; let mid = boxes.map(mean), near;
+  for (let round = 0; round < 6; round++) { near = all.map((p) => { let best = 0, bd = Infinity; mid.forEach((m, i) => { const d = 2 * (p[0] - m[0]) ** 2 + 4 * (p[1] - m[1]) ** 2 + 3 * (p[2] - m[2]) ** 2; if (d < bd) { bd = d; best = i; } }); return best; }); const groups = mid.map(() => []); near.forEach((g, i) => groups[g].push(all[i])); mid = mid.map((m, i) => (groups[i].length ? mean(groups[i]) : m)); }
+  const to = new Map(all.map((p, i) => [p[4], toHex(...mid[near[i]])]));
+  buf.d = buf.d.map((c) => (c ? to.get(c) : c)); return buf;
+}
 export function indexedPng(buf) {
   const pal = [...new Set(buf.d.filter(Boolean))], at = new Map(pal.map((c, i) => [c, i + 1])); if (pal.length > 255) throw Error('too many colours');
   const bits = pal.length < 16 ? 4 : 8, row = Math.ceil((buf.w * bits) / 8), raw = Buffer.alloc((row + 1) * buf.h);

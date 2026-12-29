@@ -49,7 +49,7 @@ export function all(save) {
   for (const t of ['dark', 'light']) {
     for (const c of CARDS) save(`${c.id}-${t}.svg`, card(c, t));
     for (const b of BUTTONS) save(`button-${b.id}-${t}.svg`, button(b, t));
-    const f = footer(t === 'dark' ? 'dusk' : 'dawn');
+    const f = footer(t === 'dark' ? 'night' : 'day');
     save(`footer-${t}.svg`, doc({ w: FW, h: FH + 8, scale: 2, title: `The Chicago skyline at ${t === 'dark' ? 'dusk' : 'dawn'}, with an L train passing and an orange cat asleep on a rooftop.`, css: `svg{shape-rendering:crispEdges}${f.css}`, body: `<clipPath id="r"><rect width="${FW}" height="${FH + 8}" rx="6"/></clipPath><g clip-path="url(#r)">${still(f.top)}<g transform="translate(0 8)">${f.body}</g></g>` }));
   }
 }
