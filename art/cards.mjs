@@ -34,11 +34,12 @@ function card(c, theme) {
 const ICON = {
   pad: ['..kkkkkkkkk..', '.kwwwwwwwwwk.', 'kwwkwwwwwrwwk', 'kwkkkwwwrwrwk', 'kwwkwwwwwrwwk', 'kwwwwwwwwwwwk', 'kwwwkkkkkwwwk', 'kwwk.....kwwk', '.kk.......kk.'],
   in: ['kk.........', 'kk.........', '...........', 'kk.kkkkkk..', 'kk.kkkkkkk.', 'kk.kk...kk.', 'kk.kk...kk.', 'kk.kk...kk.', 'kk.kk...kk.'],
+  tube: ['.rrrrrrrrrrr.', 'rrrrrrrrrrrrr', 'rrrrrKrrrrrrr', 'rrrrrKKKrrrrr', 'rrrrrKKKKrrrr', 'rrrrrKKKrrrrr', 'rrrrrKrrrrrrr', 'rrrrrrrrrrrrr', '.rrrrrrrrrrr.'],
   mail: ['kkkkkkkkkkkkk', 'kkwwwwwwwwwkk', 'kwkwwwwwwwkwk', 'kwwkwwwwwkwwk', 'kwwwkwwwkwwwk', 'kwwwwkkkwwwwk', 'kwwwwwwwwwwwk', 'kwwwwwwwwwwwk', 'kkkkkkkkkkkkk'],
 };
-export const BUTTONS = [{ id: 'portfolio', label: 'Play my portfolio', icon: 'pad', w: 204, main: true }, { id: 'linkedin', label: 'LinkedIn', icon: 'in', w: 134 }, { id: 'email', label: 'Email', icon: 'mail', w: 116 }];
+export const BUTTONS = [{ id: 'portfolio', label: 'Play my portfolio', icon: 'pad', w: 204, main: true }, { id: 'youtube', label: 'YouTube', icon: 'tube', w: 137 }, { id: 'linkedin', label: 'LinkedIn', icon: 'in', w: 134 }, { id: 'email', label: 'Email', icon: 'mail', w: 116 }];
 function button(b, theme) {
-  const dark = theme === 'dark', C = b.main ? { f: '#c93f33', hi: '#ee7a55', lo: '#7c2430', ink: '#ffffff', k: '#ffffff', w: '#c93f33', r: '#ffd45e' } : dark ? { f: '#212830', hi: '#3d444d', lo: '#0d1117', ink: '#f0f6fc', k: '#f0f6fc', w: '#212830' } : { f: '#f6f8fa', hi: '#ffffff', lo: '#c3ccd5', ink: '#1f2328', k: '#1f2328', w: '#f6f8fa' };
+  const dark = theme === 'dark', C = b.main ? { f: '#c93f33', hi: '#ee7a55', lo: '#7c2430', ink: '#ffffff', k: '#ffffff', w: '#c93f33', r: '#ffd45e' } : dark ? { f: '#212830', hi: '#3d444d', lo: '#0d1117', ink: '#f0f6fc', k: '#f0f6fc', w: '#212830', r: '#e8443a', K: '#ffffff' } : { f: '#f6f8fa', hi: '#ffffff', lo: '#c3ccd5', ink: '#1f2328', k: '#1f2328', w: '#f6f8fa', r: '#d9342b', K: '#ffffff' };
   const h = 44, line = b.main ? '#5a1622' : dark ? '#4b535d' : '#aeb8c2', p = 2, w = b.w;
   const cut = (x, y, W, H) => `M${x + p * 2} ${y}h${W - p * 4}v${p}h${p}v${p}h${p}v${H - p * 4}h-${p}v${p}h-${p}v${p}h-${W - p * 4}v-${p}h-${p}v-${p}h-${p}v-${H - p * 4}h${p}v-${p}h${p}z`;
   const ic = new Buf(13, 9).sprite(b.main ? ICON[b.icon].map((r) => r.replace(/k/g, 'K').replace(/w/g, 'k').replace(/K/g, 'w')) : ICON[b.icon], b.main ? { k: C.k, w: null, r: C.w } : C, 0, 0), iw = ICON[b.icon][0].length * 2;

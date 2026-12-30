@@ -1,11 +1,12 @@
 <a href="https://macrisconstantine.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img src="assets/banner-light.svg" width="100%" alt="Constantine Macris. A pixel-art room with the Chicago skyline out the window: someone codes at a desk while characters from their games run loose, with tiny taxis circling a road rug, a hero smashing pots on the bookshelf and a ship orbiting a planet lamp. An orange cat watches the taxis."></picture></a>
 
-I'm a software engineer in Chicago who also makes games. I build production web applications at Gecko Software, and I'm working through a master's in computer science at Georgia Tech, focused on machine learning.
+I'm a software engineer in Chicago who also makes games and YouTube videos. I build production web applications at Gecko Software, and I'm working through a master's in computer science at Georgia Tech, focused on machine learning.
 
 <p align="center">
 <a href="https://macrisconstantine.github.io/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><img src="assets/button-portfolio-light.svg" width="204" alt="Play my portfolio"></picture></a>
+<a href="https://www.youtube.com/@macris.constantine"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-youtube-dark.svg"><img src="assets/button-youtube-light.svg" width="137" alt="YouTube"></picture></a>
 <a href="https://www.linkedin.com/in/constantine-macris/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" width="134" alt="LinkedIn"></picture></a>
-<a href="mailto:c.macris@gatech.edu"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" width="116" alt="Email"></picture></a>
+<a href="mailto:macris.constantine@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" width="116" alt="Email"></picture></a>
 </p>
 
 ## Things I've made
@@ -23,6 +24,6 @@ More to play in the browser: [chess](https://macrisconstantine.github.io/chess-a
 
 ## A bit more about me
 
-I studied in Athens, which is where I started making games, first in Unity and then for Android. I work in C#, VB, SQL, Java, Python, JavaScript and C, and I speak English and Greek. Away from the keyboard it's chess, tennis and music.
+I studied in Athens, which is where I started making games, first in Unity and then for Android. I work in C#, VB, SQL, Java, Python, JavaScript and C, and I speak English and Greek. Away from the keyboard it's philosophy, chess, tennis and music.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><img src="assets/footer-light.svg" width="100%" alt="The Chicago skyline, with an L train passing and an orange cat asleep on a rooftop."></picture>
